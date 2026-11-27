@@ -20,3 +20,4 @@ curl localhost:5000/health
 2. **`COPY`** -> Missing source and destination paths, causing a build syntax error. **Fix:** Change to `COPY . .`.
 3. **`RUN pip install -r requirement.txt`** -> Typo in filename (missing `s`). **Fix:** Change to `RUN pip install -r requirements.txt`.
 4. **`docker run -p 5000:8080 myapp`** -> Port mismatch: Flask listens on container port `5000`, not `8080`, making the app unreachable. **Fix:** Change to `docker run -p 5000:5000 myapp`.
+# devsec-assign2
