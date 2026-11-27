@@ -1,24 +1,14 @@
 # Assignment 2: Dockerize a Flask App with CI Check
 
+This repository contains a containerized Python Flask application along with a GitHub Actions workflow that automatically builds the Docker image on every push.
+
+## Files Included
+* `app.py`: Flask web application exposing `/` and `/health` endpoints on port `5000`.
+* `requirements.txt`: Python dependencies (`flask`).
+* `Dockerfile`: Container build instructions using `python:3.12-slim`.
+* `.github/workflows/build.yml`: GitHub Actions CI workflow that builds the Docker image on push.
+
 ## How to Build and Run
 ```bash
 docker build -t myapp .
 docker run -d -p 5000:5000 myapp
-```
-
-## Health Check Output
-```bash
-curl localhost:5000/health
-```
-**Output:**
-```json
-{"status":"ok"}
-```
-
-## Task 4: Bugs & Fixes
-1. **`FORM python:3.12-slim`** -> Typo in Dockerfile instruction (`FORM` instead of `FROM`). **Fix:** Change to `FROM python:3.12-slim`.
-2. **`COPY`** -> Missing source and destination paths, causing a build syntax error. **Fix:** Change to `COPY . .`.
-3. **`RUN pip install -r requirement.txt`** -> Typo in filename (missing `s`). **Fix:** Change to `RUN pip install -r requirements.txt`.
-4. **`docker run -p 5000:8080 myapp`** -> Port mismatch: Flask listens on container port `5000`, not `8080`, making the app unreachable. **Fix:** Change to `docker run -p 5000:5000 myapp`.
-# devsec-assign2
-"# devsec-assign2" 
